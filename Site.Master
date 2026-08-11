@@ -1,0 +1,859 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Site.Master.cs"
+    Inherits="Collage_Event_management_system.Site" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <asp:ContentPlaceHolder
+            ID="TitleContent"
+            runat="server">
+
+            Goldleaf | College Event Management
+
+        </asp:ContentPlaceHolder>
+    </title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+
+    <!-- =========================
+         MAIN CSS
+    ========================== -->
+
+    <style>
+
+        :root {
+            --bg: #ffffff;
+            --bg-soft: #fafaf7;
+            --accent: #c8a951;
+            --accent-soft: #e8d8a8;
+            --text: #222222;
+            --text-muted: #666666;
+            --border: #ece7db;
+            --shadow: 0 24px 60px rgba(34, 34, 34, 0.08);
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--text);
+
+            background: linear-gradient(
+                180deg,
+                #fffefb 0%,
+                var(--bg-soft) 100%
+            );
+
+            line-height: 1.6;
+        }
+
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+
+        .container {
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+
+            background: rgba(255,255,255,0.84);
+
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+
+            border-bottom:
+                1px solid rgba(200,169,81,0.18);
+        }
+
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 18px 0;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            font-weight: 700;
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+
+            color: var(--text);
+        }
+
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                var(--accent),
+                #f0d891
+            );
+
+            color: white;
+
+            display: grid;
+            place-items: center;
+
+            font-size: 1.2rem;
+
+            box-shadow: var(--shadow);
+        }
+
+
+        /* =========================
+           NAVIGATION LINKS
+        ========================== */
+
+        .nav-links {
+            display: flex;
+
+            gap: 24px;
+
+            align-items: center;
+
+            color: var(--text-muted);
+        }
+
+
+        .nav-links a {
+            transition: 180ms ease;
+        }
+
+
+        .nav-links a:hover {
+            color: var(--accent);
+
+            transform: translateY(-1px);
+        }
+
+
+        .nav-cta {
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 12px 18px;
+
+            border-radius: 999px;
+
+            border: 1px solid transparent;
+
+            cursor: pointer;
+
+            transition: 180ms ease;
+        }
+
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                var(--accent),
+                #e5c36a
+            );
+
+            color: white;
+
+            box-shadow:
+                0 14px 28px rgba(200,169,81,0.25);
+        }
+
+
+        .btn-secondary {
+            background: white;
+
+            color: var(--text);
+
+            border-color: var(--border);
+        }
+
+
+        /* =========================
+           COMMON COMPONENTS
+        ========================== */
+
+        .badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 8px 10px;
+
+            border-radius: 999px;
+
+            border: 1px solid var(--border);
+
+            color: var(--accent);
+
+            font-size: 0.84rem;
+
+            font-weight: 600;
+
+            background: var(--bg-soft);
+        }
+
+
+        .section {
+            padding: 28px 0 18px;
+        }
+
+
+        .section-title {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+
+        .section-title h2 {
+            margin: 0;
+
+            font-size: 1.25rem;
+        }
+
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+
+        .grid-3 {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        .cards-grid {
+            display: grid;
+
+            gap: 18px;
+        }
+
+
+        .card,
+        .panel,
+        .table-card,
+        .form-card {
+            background: white;
+
+            border:
+                1px solid rgba(200,169,81,0.16);
+
+            border-radius: var(--radius-xl);
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .card {
+            padding: 20px;
+        }
+
+
+        .panel {
+            padding: 24px;
+        }
+
+
+        .form-card {
+            padding: 24px;
+        }
+
+
+        .table-card {
+            padding: 18px;
+
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           FORMS
+        ========================== */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 0.9fr;
+
+            gap: 22px;
+        }
+
+
+        label {
+            display: block;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+            color: var(--text);
+        }
+
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: #fcfcfa;
+
+            color: var(--text);
+
+            margin-bottom: 14px;
+        }
+
+
+        textarea {
+            min-height: 120px;
+
+            resize: vertical;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline:
+                2px solid rgba(200,169,81,0.16);
+
+            border-color: var(--accent);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        .footer {
+            margin-top: 60px;
+
+            padding: 30px 0;
+
+            border-top:
+                1px solid var(--border);
+
+            background: white;
+        }
+
+
+        .footer-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        .mobile-toggle {
+            display: none;
+        }
+
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                gap: 12px;
+            }
+
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+
+            .mobile-toggle {
+                display: inline-flex;
+            }
+
+
+            .navbar {
+                padding: 12px 0;
+            }
+
+
+            .footer-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- =========================
+         PAGE-SPECIFIC HEAD CONTENT
+    ========================== -->
+
+    <asp:ContentPlaceHolder
+        ID="HeadContent"
+        runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+
+<body>
+
+<form id="form1" runat="server">
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="container navbar">
+
+
+            <!-- BRAND / LOGO -->
+
+            <asp:HyperLink
+                ID="lnkBrand"
+                runat="server"
+                NavigateUrl="~/Home.aspx"
+                CssClass="brand">
+
+                <span class="brand-mark">
+                    ✦
+                </span>
+
+                <span>
+                    Goldleaf
+                </span>
+
+            </asp:HyperLink>
+
+
+            <!-- =========================
+                 MAIN NAVIGATION
+            ========================== -->
+
+            <nav class="nav-links">
+
+
+                <!-- HOME -->
+
+                <asp:HyperLink
+                    ID="lnkHome"
+                    runat="server"
+                    NavigateUrl="~/Home.aspx">
+
+                    Home
+
+                </asp:HyperLink>
+
+
+                <!-- FEATURED IDEAS -->
+
+                <asp:HyperLink
+                    ID="lnkFeatured"
+                    runat="server"
+                    NavigateUrl="~/Browse.aspx">
+
+                    Featured Ideas
+
+                </asp:HyperLink>
+
+
+                <!-- CATEGORIES -->
+
+                <asp:HyperLink
+                    ID="lnkCategories"
+                    runat="server"
+                    NavigateUrl="~/Categories.aspx">
+
+                    Categories
+
+                </asp:HyperLink>
+
+
+                <!-- BROWSE -->
+
+                <asp:HyperLink
+                    ID="lnkBrowse"
+                    runat="server"
+                    NavigateUrl="~/Browse.aspx">
+
+                    Browse
+
+                </asp:HyperLink>
+
+
+                <!-- SUBMIT IDEA -->
+
+                <asp:HyperLink
+                    ID="lnkSubmit"
+                    runat="server"
+                    NavigateUrl="~/Submit.aspx">
+
+                    Submit Idea
+
+                </asp:HyperLink>
+
+
+                <!-- VOTING RESULTS -->
+
+                <asp:HyperLink
+                    ID="lnkResults"
+                    runat="server"
+                    NavigateUrl="~/VotingResults.aspx">
+
+                    Results
+
+                </asp:HyperLink>
+
+
+            </nav>
+
+
+            <!-- =========================
+                 RIGHT SIDE BUTTONS
+            ========================== -->
+
+            <div class="nav-cta">
+
+
+                <!-- DASHBOARD -->
+
+                <asp:HyperLink
+                    ID="lnkDashboard"
+                    runat="server"
+                    NavigateUrl="~/Dashboard.aspx"
+                    CssClass="btn btn-secondary">
+
+                    Dashboard
+
+                </asp:HyperLink>
+
+
+                <!-- LOGIN -->
+
+                <asp:HyperLink
+                    ID="lnkLogin"
+                    runat="server"
+                    NavigateUrl="~/Login.aspx"
+                    CssClass="btn btn-secondary">
+
+                    Login
+
+                </asp:HyperLink>
+
+
+                <!-- REGISTER -->
+
+                <asp:HyperLink
+                    ID="lnkRegister"
+                    runat="server"
+                    NavigateUrl="~/Register.aspx"
+                    CssClass="btn btn-primary">
+
+                    Join Now
+
+                </asp:HyperLink>
+
+
+            </div>
+
+
+            <!-- =========================
+                 MOBILE BUTTON
+            ========================== -->
+
+            <button
+                class="btn btn-secondary mobile-toggle"
+                type="button">
+
+                ☰
+
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE CONTENT
+    ========================== -->
+
+    <main>
+
+        <asp:ContentPlaceHolder
+            ID="MainContent"
+            runat="server">
+        </asp:ContentPlaceHolder>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-top">
+
+
+            <div>
+
+                <strong>
+                    Goldleaf
+                </strong>
+
+
+                <p class="meta">
+
+                    Luxury-grade campus event idea
+                    voting experience.
+
+                </p>
+
+            </div>
+
+
+            <div class="muted">
+
+                ©
+
+                <span id="currentYear"></span>
+
+                Goldleaf.
+
+                Crafted for modern universities.
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+
+
+                /* =========================
+                   MOBILE NAVIGATION
+                ========================== */
+
+                const toggle =
+                    document.querySelector(
+                        '.mobile-toggle'
+                    );
+
+
+                if (toggle) {
+
+                    toggle.addEventListener(
+                        'click',
+                        function () {
+
+
+                            const links =
+                                document.querySelector(
+                                    '.nav-links'
+                                );
+
+
+                            const cta =
+                                document.querySelector(
+                                    '.nav-cta'
+                                );
+
+
+                            if (links && cta) {
+
+                                links.classList.toggle(
+                                    'is-open'
+                                );
+
+
+                                cta.classList.toggle(
+                                    'is-open'
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+
+                /* =========================
+                   CURRENT YEAR
+                ========================== */
+
+                const yearNode =
+                    document.getElementById(
+                        'currentYear'
+                    );
+
+
+                if (yearNode) {
+
+                    yearNode.textContent =
+                        new Date().getFullYear();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</form>
+
+</body>
+
+</html>
