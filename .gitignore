@@ -1,6 +1,10 @@
 .vs/
-bin/
-obj/
-*.user
-*.suo
-*.csproj.user
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+**/*.csproj.user
+packages/
+**/App_Data/*.mdf
+**/App_Data/*.ldf
+**/bin/
