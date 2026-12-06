@@ -69,6 +69,11 @@ namespace Collage_Event_management_system
         protected global::System.Web.UI.WebControls.HyperLink lnkNotifications;
 
         /// <summary>
+        /// lnkProfile control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.HyperLink lnkProfile;
+
+        /// <summary>
         /// lnkSubmitAnotherIdea control.
         /// </summary>
         /// <remarks>

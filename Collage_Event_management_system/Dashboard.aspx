@@ -121,6 +121,16 @@
                     </asp:HyperLink>
 
 
+                    <asp:HyperLink
+                        ID="lnkProfile"
+                        runat="server"
+                        NavigateUrl="~/Profile.aspx">
+
+                        Profile
+
+                    </asp:HyperLink>
+
+
                 </div>
 
             </aside>
@@ -184,6 +194,25 @@
 
 
                     <!-- MY IDEAS -->
+
+                    <div class="kpi">
+
+                        <div class="label">
+                            My ideas
+                        </div>
+
+                        <div class="value">
+                            <asp:Label ID="lblMyIdeas" runat="server" Text="0" />
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="card-row">
+
 
                     <article class="card">
                         <h3>My ideas</h3>

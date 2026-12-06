@@ -130,8 +130,20 @@ namespace Collage_Event_management_system
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
-    }
+
+        /// <summary>
+        /// lnkProfile control.
+        /// </summary>
         protected global::System.Web.UI.WebControls.HyperLink lnkProfile;
+
+        /// <summary>
+        /// lnkAdmin control.
+        /// </summary>
         protected global::System.Web.UI.WebControls.HyperLink lnkAdmin;
+
+        /// <summary>
+        /// lnkLogout control.
+        /// </summary>
         protected global::System.Web.UI.WebControls.LinkButton lnkLogout;
+    }
 }

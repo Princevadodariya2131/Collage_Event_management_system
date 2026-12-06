@@ -518,7 +518,6 @@ runat="server">
                 CssClass="btn btn-primary register-button"
                 OnClick="btnCreateAccount_Click"
                 CausesValidation="true" />
-            <a href="Register.aspx">Register.aspx</a>
 
             <!-- STATUS MESSAGE -->
 

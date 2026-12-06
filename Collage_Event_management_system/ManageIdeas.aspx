@@ -141,22 +141,14 @@
 
                     <Columns>
 
-
-                        <!-- IDEA -->
-
                         <asp:BoundField
                             DataField="Idea"
                             HeaderText="Idea" />
-
-
-                        <!-- CATEGORY -->
 
                         <asp:BoundField
                             DataField="Category"
                             HeaderText="Category" />
 
-
-                        <!-- STATUS -->
 
                         <asp:TemplateField
                             HeaderText="Status">
@@ -174,8 +166,6 @@
 
                         </asp:TemplateField>
 
-
-                        <!-- ACTIONS -->
 
                         <asp:TemplateField
                             HeaderText="Actions">
